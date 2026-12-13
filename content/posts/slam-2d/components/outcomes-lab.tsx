@@ -51,9 +51,11 @@ export function OutcomesLab() {
                 <span className="label">{t.cards[id]}</span>
                 <span className="font-mono text-sm whitespace-nowrap tabular text-signal">{done[i] ? `${done[i]!.error.toFixed(2)} ${t.metres}` : t.computing}</span>
               </div>
-              <Button size="sm" variant="outline" className="self-start bg-background/80" aria-label={`${t.cards[id]}: ${t.tryAbove}`} onClick={() => applyPreset(id)}>
+              {/* The name starts with the words on the button (WCAG 2.5.3), then says which card it applies. */}
+              <Button size="sm" variant="outline" className="self-start bg-background/80" onClick={() => applyPreset(id)}>
                 <span className="sm:hidden">{t.tryShort}</span>
                 <span className="hidden sm:inline">{t.tryAbove}</span>
+                <span className="sr-only">: {t.cards[id]}</span>
               </Button>
             </div>
           ))}
