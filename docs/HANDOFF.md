@@ -114,6 +114,7 @@ Worth carrying forward:
   with its own `<html>`), `--input` resolves to rgba(146,146,186,0.573) in a production build rather than the
   rgba(155,155,196,0.58) everywhere else — 2.86:1 against the page instead of 3.0. It does not reproduce under
   `next dev`. `e2e/design.spec.ts` still asserts the edge is there, and leaves the ratio to the pages it can check.
+  (Those values predate the 2026-12-13 palette, where `--input` is rgba(163,166,184,0.58); not re-measured on `/nope`.)
 - The tag filter lives in `?tag=`, figure resets all say 重來 / "Start over" with the same icon at 28 px, and the
   figures' buttons were swept in the browser article by article rather than read.
 
