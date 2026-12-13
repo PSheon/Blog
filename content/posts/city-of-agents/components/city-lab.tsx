@@ -72,7 +72,7 @@ export function CityLab({ seed = 1, n = 8, agents = 300, modes = false }: { seed
     <div ref={root} className="grid gap-3 text-sm">
       {/* The scene has its own sky, so it and its colours stay the same in both themes. */}
       <div className="dark relative">
-        <canvas ref={canvas} role="img" aria-label={t.scene} className="aspect-[4/5] w-full cursor-pointer rounded-sm bg-[#070918] sm:aspect-[16/9]" data-testid="city-canvas"
+        <canvas ref={canvas} role="img" aria-label={t.scene} className="aspect-[4/5] w-full cursor-pointer rounded-sm bg-[#0b0d14] sm:aspect-[16/9]" data-testid="city-canvas"
           onClick={(e) => act(() => s?.setFollow(s.pick(e.clientX, e.clientY)))} />
         {!ready && <p className="label absolute inset-0 grid place-items-center text-muted-foreground">{t.loading}</p>}
         <FollowBadge panel={panel} />

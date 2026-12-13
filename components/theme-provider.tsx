@@ -4,7 +4,7 @@ import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
 import { type ComponentProps, useEffect } from "react";
 
 /** The two page backgrounds, and the only place they are written down outside globals.css. */
-const THEME_COLOR = { dark: "#070918", light: "#fbfbfe" } as const;
+const THEME_COLOR = { dark: "#0b0d14", light: "#fbfbfe" } as const;
 
 /**
  * Keep `<meta name="theme-color">` on the theme the READER chose.

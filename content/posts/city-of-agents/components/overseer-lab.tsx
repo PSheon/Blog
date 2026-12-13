@@ -28,7 +28,7 @@ export function OverseerLab({ seed = 1, n = 8, agents = 300 }: { seed?: number; 
     <div ref={root} className="grid gap-4 text-sm lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="grid content-start gap-3">
         <div className="dark relative">
-          <canvas ref={canvas} role="img" aria-label={t.scene} className="aspect-[4/5] w-full cursor-pointer rounded-sm bg-[#070918] sm:aspect-[4/3]" data-testid="city-canvas"
+          <canvas ref={canvas} role="img" aria-label={t.scene} className="aspect-[4/5] w-full cursor-pointer rounded-sm bg-[#0b0d14] sm:aspect-[4/3]" data-testid="city-canvas"
             onClick={(e) => act(() => s?.setFollow(s.pick(e.clientX, e.clientY)))} />
           {!ready && <p className="label absolute inset-0 grid place-items-center text-muted-foreground">{t.loading}</p>}
           <FollowBadge panel={panel} />

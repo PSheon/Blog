@@ -24,22 +24,23 @@ The one exception is a stage that must stay dark in both themes (section 5).
 
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |
-| `background` | `#070918` | `#fbfbfe` | page |
+| `background` | `#0b0d14` | `#fbfbfe` | page |
 | `foreground` | `#e9eaf6` | `#12162a` | text |
-| `muted-foreground` | `#9b9bc4` | `#40455f` (9.1:1) | secondary text, labels |
-| `panel` | `#0a0c1e` | `#eef0f8` | instrument and card surfaces |
-| `border` / `rule` | lavender 18–20 % | ink 22–25 % | component borders / section rules |
-| `grid` | lavender 12 % | ink 10 % | dot grid, hero grid |
+| `muted-foreground` | `#a3a6b8` | `#40455f` (9.1:1) | secondary text, labels |
+| `panel` | `#0f1118` | `#eef0f8` | instrument and card surfaces |
+| `border` / `rule` | grey 18–20 % | ink 22–25 % | component borders / section rules |
+| `grid` | grey 10 % | ink 10 % | dot grid, hero grid |
 | `signal` | `#79dafa` cyan | `#065a82` (7.3:1) | "see"; links, primary, live dots |
 | `signal-3` | `#b9a5ff` violet | `#6347d9` | "think"; the middle of the gradient |
 | `signal-2` | `#ff6e96` pink | `#c2255c` | "act"; warnings, the second series |
 | `chart-1…5` | signal, signal-2, signal-3, grey, green | same roles | data series, in this order |
 
-- The three signals are **one continuous gradient** (`.triad-gradient`, `.triad-text`), sampled from the GitHub
-  profile banner. Never three flat colour blocks side by side.
+- The dark theme is a neutral near-black, not navy (2026-12-13: the blue-violet cast and the gradient headline read
+  as generated). Headlines are one colour; `.triad-text` and `.triad-gradient` are kept as names but are now flat.
+  The three signals colour data and the four station dots, never a block of text. No background glows.
 - Text contrast is WCAG AA at minimum in both themes (axe checks every page in both). A new colour pair is
   measured before it ships.
-- Radius is small (`--radius: 0.375rem`): `rounded-sm` for chips, toggle cells and canvases, `rounded-md` for panels,
+- Radius is `--radius: 0.625rem` (about 10 px on panels): `rounded-sm` for chips, toggle cells and canvases, `rounded-md` for panels,
   buttons and dialogs, `rounded-full` only for pills and dots. Borders are 1 px: `--border` for a line that only
   divides, `--input` (3:1 against every surface) for the edge of something that can be pressed or typed into.
   That 3:1 is checked, not trusted: `e2e/design.spec.ts` measures it on the home pages and the 404, in both themes.
@@ -68,10 +69,14 @@ The one exception is a stage that must stay dark in both themes (section 5).
 - **Chinese uses system fonts on purpose.** CJK web fonts cost about 2 MB plus 220 KB of render-blocking CSS
   (first paint 14 s → 1.2 s on throttled 4G when removed). Do not add one.
 - Prose is `.prose-notebook`: 18 px / 1.8 for zh, 19 px / 1.7 for en, body column 42.5 rem.
+- **Edges line up with the header at every width.** Every page sits in `max-w-7xl px-5 sm:px-8`, the header's own
+  box. The article page's columns fill that box: 13 rem contents + body at `lg` (the body takes the rest), and
+  13 + 42.5 + 14.5 rem with 3 rem gaps from `rail` (82 rem) up, which is exactly 76 rem. Never centre a narrower
+  grid inside it. On the home page the latest-article card splits 6/5 with a 4 rem gap, like the hero above it.
 - `.label` is the instrument lettering: mono, 12 px, lowercase, tabular numerals. Never upper-case it.
 - Numbers that change use `tabular` so they do not jitter.
 - Page headline: `clamp(2.125rem, 5vw, 3.25rem)`, `text-balance`. Section titles on site pages use
-  `SectionHeading` (`§ 01` + a short gradient rule).
+  `SectionHeading`: the title alone, no number and no rule. Sections on the home page are 64 px apart (`py-16`).
 
 ### Motion
 
@@ -116,7 +121,7 @@ Available in every `.mdx` without an import (`mdx-components.tsx`):
 | `<Callout type="note \| insight \| warn" title>` | Rare. `insight` for the one idea to keep, `warn` for a real pitfall. |
 
 Shared instrument parts in `components/lab`: `Controls` (play / pause / step / reset), `Readout` (label + number +
-unit), `Sparkline`, `HeatCanvas`, `CornerMarks`, `useReducedMotion`. UI primitives in `components/ui` are shadcn's
+unit), `Sparkline`, `HeatCanvas`, `useReducedMotion`. (`CornerMarks` still exists but is no longer used: the corner brackets were removed on 2026-12-13.) UI primitives in `components/ui` are shadcn's
 **Base UI** flavour: use the `render` prop, not `asChild`. Use `Slider` from there rather than a bare
 `<input type="range">`.
 
@@ -131,7 +136,7 @@ Rules inside an instrument:
   placeholder **of the same size** — otherwise layout shift comes back. Measure before reaching for a Web Worker;
   it was right for diffusion and wrong for the others.
 - A stage whose content depends on colour (coloured point clouds) stays dark in both themes: wrap it in
-  `className="dark bg-[#070918]"`.
+  `className="dark bg-[#0b0d14]"`.
 
 ### Instruments that make sound
 
@@ -267,6 +272,10 @@ and the site's budget is ~0.5 MB a page). Each one has to say something, as in s
 | Blur Fade | the hero only: title, subtitle, instrument, once on load | one orchestrated moment; nothing else on the site fades in | `.reveal` with `--i` |
 | Animated Beam | the rail under the hero | the see → act path carries a signal | `.rail-pulse` (already there) |
 
+**Removed on 2026-12-13** (they read as a template, not as this notebook): Border Beam, the Magic Card spotlight,
+the Number Ticker, the hero and card glows, the bento tile's glare band and the gradient headline. Flickering Grid,
+the hero's Blur Fade (now without blur) and the rail pulse stay.
+
 Rules: every one of them stands still under `prefers-reduced-motion`; none may move layout (CLS stays 0); do not
 add entrance animations to sections or cards, and do not add a second beam, shimmer or glow to the same screen.
 
@@ -276,4 +285,4 @@ add entrance animations to sections or cards, and do not add a second beam, shim
 | --- | --- | --- |
 | Bento Grid | the home page's index (`/posts` keeps the ruled list: it is the archive, and a list scans faster) | `components/site/post-bento.tsx`: six columns, newest article 4×2, then 2·2 beside it and rows of 2·2·2 / 3·3; a lone last tile runs full width |
 | Drawer motion | the phone menu | the sheet slides in from the edge on `cubic-bezier(0.22, 1, 0.36, 1)` in 420 ms; rows arrive 55 ms apart (`.drawer-row`) |
-| Page transition | every client navigation | the old page sinks back and blurs out (180 ms), the new one rises 28 px and sharpens (460 ms); header and footer do not move |
+| Page transition | every client navigation | the old page sinks back and fades (180 ms), the new one rises 28 px (460 ms); no blur; header and footer do not move |

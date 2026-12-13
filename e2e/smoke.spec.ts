@@ -186,7 +186,7 @@ test("URLs outside both locales get the site's own 404 too, styled and themed", 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("找不到這一頁");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Page not found");
     // The framework's fallback is black on white; ours carries the stylesheet and the default dark theme.
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(7, 9, 24)");
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(11, 13, 20)");
   }
 });
 

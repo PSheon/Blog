@@ -9,7 +9,7 @@ const LEVELS = [0.3, 0.6, 0.3, 0.6, 1, 0.6, 0.3, 0.6, 0.3];
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexWrap: "wrap", alignContent: "center", justifyContent: "center", gap: 14, padding: 34, background: "#070918" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexWrap: "wrap", alignContent: "center", justifyContent: "center", gap: 14, padding: 34, background: "#0b0d14" }}>
         {LEVELS.map((opacity, i) => (
           <div key={i} style={{ width: 28, height: 28, background: "#79dafa", opacity }} />
         ))}

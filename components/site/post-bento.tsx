@@ -5,7 +5,6 @@ import { useTagFilter } from "./use-tag-filter";
 import { htmlLang } from "@/lib/i18n/config";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { CornerMarks } from "@/components/lab/corner-marks";
 import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { PostCover } from "./post-cover";
@@ -54,7 +53,7 @@ export function PostBento({ locale, rows, tags, labels, limit = 6 }: Props) {
             const big = i === 0, wide = !big && span(i, visible.length).includes("col-span-3");
             return (
               <li key={row.slug} className={cn("relative min-w-0", span(i, visible.length))}>
-                {big && <CornerMarks />}
+                
                 {/* The card is no longer one big link: the title stretches an invisible ::after over the whole tile,
                     so all of it still opens the article, and the tags sit above that layer as real filters. */}
                 <div
@@ -66,7 +65,7 @@ export function PostBento({ locale, rows, tags, labels, limit = 6 }: Props) {
                   <div className={cn("bento-cover dot-grid relative grid place-items-center overflow-hidden border-border p-4", wide ? "border-b sm:w-2/5 sm:border-r sm:border-b-0" : "border-b", big && "lg:flex-1 lg:p-8")}>
                     <PostCover slug={row.slug} no={row.no} className={cn("bento-art opacity-85", big ? "max-w-md" : "max-w-[15rem]")} />
                   </div>
-                  <div className={cn("flex flex-1 flex-col gap-2 p-4", big && "lg:flex-none lg:p-6")}>
+                  <div className={cn("flex flex-1 flex-col gap-2 p-5", big && "lg:flex-none lg:p-6")}>
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                       <EntryNo no={row.no} draft={row.draft} locale={locale} className="text-signal" />
                       <time dateTime={row.date} className="label">{row.dateLabel}</time>

@@ -3,11 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeroStations } from "@/components/site/hero-stations";
 import { PostBento } from "@/components/site/post-bento";
-import { CornerMarks } from "@/components/lab/corner-marks";
 import { PostCover } from "@/components/site/post-cover";
 import { EntryNo, InteractiveBadge } from "@/components/site/post-meta";
 import { PostPreview } from "@/components/site/post-previews";
-import { NumberTicker } from "@/components/site/number-ticker";
 import { SectionHeading } from "@/components/site/section-heading";
 import { countOperators } from "@/lib/content/ml-stats";
 import { hasPreview } from "@/lib/content/previews";
@@ -69,19 +67,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <ArrowRight data-icon="inline-end" />
               </Link>
             )}
-            <Link href={`/${locale}/posts`} className={buttonVariants({ size: "lg", variant: "outline" })}>
-              {t.hero.ctaSecondary}
-            </Link>
           </div>
           {/* Three numbers lettered like an instrument's readouts; counted from the posts, not typed in. The English
               labels are long enough to wrap, so they get even columns and a balanced break rather than one word
               stranded on a line of its own. */}
           <dl className="order-5 grid grid-cols-3 gap-5 border-t border-rule pt-5 sm:gap-8 lg:mt-10 lg:max-w-md">
-            {readouts.map((r, i) => (
+            {readouts.map((r) => (
               <div key={r.label} className="flex min-w-0 flex-col-reverse justify-end gap-1">
                 <dt className="label text-pretty">{r.label}</dt>
-                <dd className="font-mono text-2xl leading-none tabular" style={{ color: RAIL_COLORS[i === 2 ? 3 : i] }}>
-                  <NumberTicker value={r.value} pad={r.pad} />
+                <dd className="font-mono text-2xl leading-none tabular text-foreground">
+                  {String(r.value).padStart(r.pad ?? 0, "0")}
                 </dd>
               </div>
             ))}
@@ -89,7 +84,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
 
         <div style={{ "--i": 2 } as React.CSSProperties} className="reveal relative order-2 min-w-0">
-          <div className="hero-glow" aria-hidden />
         <HeroStations
           label={t.hero.stationsLabel}
           hint={t.hero.instrumentHint}
@@ -105,15 +99,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {latest && (
-        <section aria-labelledby="latest" className="border-t border-rule py-12">
+        <section aria-labelledby="latest" className="border-t border-rule py-16">
           <SectionHeading id="latest" no="01" label>
             {t.home.latest}
           </SectionHeading>
           <Link href={`/${locale}/posts/${latest.slug}`} className="group relative block">
-            <div className="card-glow" aria-hidden />
-            <CornerMarks />
-            <div className="spotlight grid overflow-hidden rounded-md border border-border bg-panel transition-colors group-hover:border-foreground/25 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-cols-[minmax(0,1fr)_30rem]">
-              <div className="p-6 sm:p-8 lg:p-10">
+            <div className="spotlight grid overflow-hidden rounded-md border border-border bg-panel transition-colors group-hover:border-foreground/25 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-x-16">
+              <div className="p-5 sm:p-6">
                 <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                   <EntryNo no={latest.no} draft={latest.draft} locale={locale} className="text-signal" />
                   <time dateTime={latest.date} className="label">
@@ -137,7 +129,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 panel: forcing the dark stage under it put a black rectangle in the middle of the light theme for
                 every article that has no live preview, which is most of them.
               */}
-              <div className={`relative m-3 flex items-center overflow-hidden rounded-md border-border dark:m-0 dark:rounded-none dark:border-t md:dark:border-t-0 md:dark:border-l ${hasPreview(latest.slug) ? "dark bg-[#070918]" : "bg-panel"}`}>
+              <div className={`relative flex items-center overflow-hidden border-t border-border md:border-t-0 md:border-l ${hasPreview(latest.slug) ? "dark bg-[#0b0d14]" : "bg-panel"}`}>
                 <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
                 <div className="relative w-full p-4">
                   {hasPreview(latest.slug) ? <PostPreview slug={latest.slug} /> : <PostCover slug={latest.slug} no={latest.no} />}
@@ -148,7 +140,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </section>
       )}
 
-      <section aria-labelledby="index" className="border-t border-rule py-12">
+      <section aria-labelledby="index" className="border-t border-rule py-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionHeading id="index" no="02">
@@ -169,7 +161,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         />
       </section>
 
-      <section aria-labelledby="about" className="border-t border-rule py-12">
+      <section aria-labelledby="about" className="border-t border-rule py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <SectionHeading id="about" no="03">

@@ -87,7 +87,7 @@ export function FieldLab() {
 
   return (
     <div className="grid gap-4 text-sm">
-      <canvas ref={canvas} role="img" aria-label={t.fieldStage(t.fruit[pair[0]])} className="mx-auto aspect-square w-full max-w-[460px] rounded-md border border-border bg-[#070918]" data-testid="diffusion-field" />
+      <canvas ref={canvas} role="img" aria-label={t.fieldStage(t.fruit[pair[0]])} className="mx-auto aspect-square w-full max-w-[460px] rounded-md border border-border bg-[#0b0d14]" data-testid="diffusion-field" />
       <label className="grid gap-2">
         <span className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="label">{t.level}</span>

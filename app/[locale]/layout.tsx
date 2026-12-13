@@ -9,7 +9,6 @@ import { InstallHint } from "@/components/site/install";
 import { NavProgress } from "@/components/site/nav-progress";
 import { PageSwap } from "@/components/site/page-swap";
 import { ServiceWorker } from "@/components/site/service-worker";
-import { Spotlight } from "@/components/site/spotlight";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getAllTags } from "@/lib/content/posts";
 import { defaultLocale, getDictionary, htmlLang, isLocale, locales } from "@/lib/i18n";
@@ -29,7 +28,7 @@ export function generateStaticParams() {
 // dark whatever the OS says, so this is the right answer for the first paint. ThemeColor in components/theme-provider
 // keeps it on whatever the reader actually chose after that.
 export const viewport: Viewport = {
-  themeColor: "#070918",
+  themeColor: "#0b0d14",
 };
 
 /**
@@ -92,7 +91,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             also have to be switched on once in the project's dashboard. */}
         <NavProgress label={t.nav.loading} />
         <ServiceWorker enabled={SERVICE_WORKER} />
-        <Spotlight />
         <InstallHint text={t.install.hint} action={t.install.action} dismiss={t.install.dismiss} />
         {process.env.VERCEL && <Analytics />}
         {process.env.VERCEL && <SpeedInsights />}

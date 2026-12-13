@@ -89,8 +89,8 @@ export default async function PostPage({ params }: PageProps<"/[locale]/posts/[s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <article
-        className="mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 lg:grid lg:justify-center lg:grid-cols-[13rem_minmax(0,42.5rem)] lg:gap-x-12 lg:pt-16 rail:grid-cols-[13rem_minmax(0,42.5rem)_17rem]"
-        style={{ "--margin-w": "17rem", "--margin-gap": "3rem" } as React.CSSProperties}
+        className="mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-12 lg:pt-16 rail:grid-cols-[13rem_minmax(0,42.5rem)_14.5rem]"
+        style={{ "--margin-w": "14.5rem", "--margin-gap": "3rem" } as React.CSSProperties}
       >
         <aside className="hidden lg:block">
           <div className="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto pb-8">
@@ -98,7 +98,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/posts/[s
           </div>
         </aside>
 
-        <div className="mx-auto min-w-0 max-w-[42.5rem] lg:mx-0 rail:col-span-2 rail:max-w-none">
+        <div className="min-w-0 rail:col-span-2 rail:max-w-none">
           {post.draft && (
             // Only ever rendered by `next dev`: a production build has no drafts. To the author, in the page's language.
             <p role="note" data-testid="draft-banner" className="mb-6 max-w-[48rem] rounded-md border border-signal-2 bg-signal-2/10 px-4 py-3 font-sans text-sm leading-relaxed">
@@ -111,7 +111,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/posts/[s
               )}
             </p>
           )}
-          <header className="max-w-[48rem] border-b border-rule pb-8">
+          <header className="border-b border-rule pb-8 rail:max-w-[42.5rem]">
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
               <EntryNo no={post.no} draft={post.draft} locale={locale} className="text-signal" />
               {post.interactive && <InteractiveBadge label={t.post.interactive} />}
@@ -151,7 +151,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/posts/[s
             <p
               role="note"
               data-testid="fallback-banner"
-              className="mt-6 flex max-w-[42.5rem] flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-signal-2/50 bg-panel px-4 py-3 text-sm"
+              className="mt-6 flex rail:max-w-[42.5rem] flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-signal-2/50 bg-panel px-4 py-3 text-sm"
             >
               <Languages className="size-4 text-signal-2" aria-hidden />
               {t.post.fallback}
@@ -167,7 +167,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/posts/[s
           </div>
 
           {/* Body column; sidenotes and wide figures reach right into the margin column. */}
-          <div className="mt-10 max-w-[42.5rem]">
+          <div className="mt-10 rail:max-w-[42.5rem]">
             <div className="prose-notebook" lang={htmlLang[post.locale]}>
               <Content />
             </div>

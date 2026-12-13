@@ -10,6 +10,7 @@ export function KernelMark({ className }: { className?: string }) {
           y={Math.floor(i / 3) * 5.5}
           width="4"
           height="4"
+          rx="1"
           fill="var(--signal)"
           opacity={o}
         />

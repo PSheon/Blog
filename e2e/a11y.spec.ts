@@ -31,6 +31,13 @@ for (const theme of ["dark", "light"] as const) {
       await expect(page.locator("html")).toHaveClass(new RegExp(theme));
       // Let instruments mount and paint before judging contrast.
       await page.waitForTimeout(600);
+      // …and let the hero's one-off entrance finish: mid-fade its text is translucent, and axe measures it that way.
+      await page.evaluate(() =>
+        Promise.race([
+          Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))),
+          new Promise((done) => setTimeout(done, 3000)),
+        ]),
+      );
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       const summary = violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length}× e.g. ${v.nodes[0].html.slice(0, 120)}`);
       expect(summary).toEqual([]);

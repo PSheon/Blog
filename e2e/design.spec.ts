@@ -19,8 +19,9 @@ import { expect, test } from "@playwright/test";
  * for) and the ratio is left to the pages where it can be checked. docs/HANDOFF.md carries the number.
  */
 const PAGES = [
-  { path: "/zh", name: /所有文章/, ratio: true },
-  { path: "/en", name: /All posts/, ratio: true },
+  // The home pages lost their outline call to action on 2026-12-13; the in-language 404s still carry one.
+  { path: "/zh/nope", name: /所有文章/, ratio: true },
+  { path: "/en/nope", name: /All notes/, ratio: true },
   { path: "/nope", name: /Back home/, ratio: false },
 ];
 
@@ -43,6 +44,8 @@ for (const theme of ["light", "dark"] as const) {
       await expect(page.locator("html")).toHaveClass(new RegExp(theme));
       const button = page.getByRole("link", { name }).first();
       await expect(button).toBeVisible();
+      // The theme class lands after first paint and the button transitions its border colour: read the settled value.
+      await button.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
 
       const { border, background } = await button.evaluate((element) => {
         const style = getComputedStyle(element);

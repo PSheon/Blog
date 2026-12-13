@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import Link from "next/link";
 import { EntryNo, TagLink } from "@/components/site/post-meta";
+import { PostCover } from "@/components/site/post-cover";
 import type { PostMeta } from "@/lib/content/posts";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { editUrl } from "@/lib/site";
@@ -14,28 +15,38 @@ interface Props {
   t: Dictionary["post"];
 }
 
-function Neighbour({ post, locale, label, align }: { post: PostMeta; locale: Locale; label: string; align: "left" | "right" }) {
-  const Arrow = align === "left" ? ArrowLeft : ArrowRight;
+function Card({ post, locale, label }: { post: PostMeta; locale: Locale; label: string }) {
   return (
-    <Link
-      href={`/${locale}/posts/${post.slug}`}
-      // No prefetch down here: each article's payload is 20 KB and up, and six links fetched six of them per page view.
-      prefetch={false}
-      className={`group block border-t border-rule pt-4 ${align === "right" ? "sm:text-right" : ""}`}
-    >
-      <span className={`label flex items-center gap-1.5 ${align === "right" ? "sm:justify-end" : ""}`}>
-        {align === "left" && <Arrow className="size-3" aria-hidden />}
-        {label}
-        {align === "right" && <Arrow className="size-3" aria-hidden />}
-      </span>
-      <span className="mt-1.5 block font-heading text-lg leading-snug font-semibold decoration-signal decoration-1 underline-offset-4 group-hover:underline">
-        {post.title}
-      </span>
-    </Link>
+    <li>
+      <Link
+        href={`/${locale}/posts/${post.slug}`}
+        // No prefetch down here: each article's payload is 20 KB and up, and six links fetched six of them per page view.
+        prefetch={false}
+        className="group block h-full overflow-hidden rounded-md border border-border bg-panel transition-[border-color,translate] duration-200 hover:-translate-y-0.5 hover:border-foreground/30"
+      >
+        <span className="dot-grid grid place-items-center border-b border-border p-4">
+          <PostCover slug={post.slug} no={post.no} className="max-w-[11rem] opacity-85 transition-[opacity,translate] duration-500 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+        </span>
+        <span className="block p-4">
+          <span className="label flex items-center gap-1.5">
+            <EntryNo no={post.no} draft={post.draft} locale={locale} className="text-signal" />
+            {label}
+          </span>
+          <span className="mt-1.5 block font-heading text-base leading-snug font-semibold text-balance decoration-signal decoration-1 underline-offset-4 group-hover:underline">
+            {post.title}
+          </span>
+        </span>
+      </Link>
+    </li>
   );
 }
 
 export function PostFooter({ locale, post, newer, older, related, t }: Props) {
+  // One row of three: the older and newer neighbours first, then related articles that are not already there.
+  const next: { post: PostMeta; label: string }[] = [];
+  if (older) next.push({ post: older, label: t.older });
+  if (newer) next.push({ post: newer, label: t.newer });
+  for (const p of related) if (next.length < 3 && !next.some((n) => n.post.slug === p.slug)) next.push({ post: p, label: "" });
   return (
     <footer className="mt-20 space-y-12 font-sans">
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
@@ -55,31 +66,17 @@ export function PostFooter({ locale, post, newer, older, related, t }: Props) {
         </a>
       </div>
 
-      {(newer || older) && (
-        <nav className="grid gap-6 sm:grid-cols-2" aria-label={`${t.older} / ${t.newer}`}>
-          {older ? <Neighbour post={older} locale={locale} label={t.older} align="left" /> : <span />}
-          {newer && <Neighbour post={newer} locale={locale} label={t.newer} align="right" />}
-        </nav>
-      )}
-
-      {related.length > 0 && (
-        <section aria-labelledby="related">
-          <h2 id="related" className="label mb-1">
+      {next.length > 0 && (
+        <nav aria-labelledby="keep-reading">
+          <h2 id="keep-reading" className="label mb-4">
             {t.related}
           </h2>
-          <ul>
-            {related.map((p) => (
-              <li key={p.slug} className="border-b border-rule">
-                <Link href={`/${locale}/posts/${p.slug}`} prefetch={false} className="group flex items-baseline gap-4 py-3">
-                  <EntryNo no={p.no} draft={p.draft} locale={locale} className="shrink-0 text-xs text-signal" />
-                  <span className="font-heading text-base font-medium decoration-signal decoration-1 underline-offset-4 group-hover:underline">
-                    {p.title}
-                  </span>
-                </Link>
-              </li>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {next.map(({ post: p, label }) => (
+              <Card key={p.slug} post={p} locale={locale} label={label} />
             ))}
           </ul>
-        </section>
+        </nav>
       )}
     </footer>
   );
