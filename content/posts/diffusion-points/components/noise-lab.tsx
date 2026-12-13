@@ -33,7 +33,7 @@ export function NoiseLab() {
 
   return (
     <div className="grid gap-4 text-sm">
-      <canvas ref={canvas} role="img" aria-label={t.noiseStage} className="aspect-[4/3] w-full rounded-md border border-border bg-[#070918] sm:aspect-[2/1]" />
+      <canvas ref={canvas} role="img" aria-label={t.noiseStage} className="aspect-[4/3] w-full rounded-md border border-border bg-[#0b0d14] sm:aspect-[2/1]" />
       <label className="grid gap-2">
         <span className="flex flex-wrap items-baseline justify-between gap-x-3">
           <span className="label">{t.level}</span>

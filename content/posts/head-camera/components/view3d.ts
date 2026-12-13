@@ -212,7 +212,7 @@ export class BenchView {
     const T = this.three;
     let el: Element | null = this.renderer.domElement, paper = "rgba(0, 0, 0, 0)";
     while (el && paper === "rgba(0, 0, 0, 0)") { paper = getComputedStyle(el).backgroundColor; el = el.parentElement; }
-    this.scene.fog = new T.Fog(new T.Color(paper === "rgba(0, 0, 0, 0)" ? "#0a0c1e" : paper), 1.8, 3.8);
+    this.scene.fog = new T.Fog(new T.Color(paper === "rgba(0, 0, 0, 0)" ? "#0f1118" : paper), 1.8, 3.8);
   }
 
   orbit(dx: number, dy: number) {

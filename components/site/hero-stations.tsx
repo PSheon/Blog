@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { CornerMarks } from "@/components/lab/corner-marks";
 import { ErrorBoundary } from "@/components/lab/error-boundary";
 import { cn } from "@/lib/utils";
 import { type StationKey, setStation, useStation } from "./hero/station-store";
@@ -82,9 +81,7 @@ export function HeroStations({ stations, label, hint, t }: Props) {
   return (
     <figure id="hero-instrument" className="not-prose my-0 min-w-0 scroll-mt-24" data-instrument={current.title}>
       <div className="relative">
-        <CornerMarks />
         <div className="relative overflow-hidden rounded-md border border-border bg-panel">
-          <span className="border-beam" aria-hidden />
           {/*
             Sized by the instrument, not the screen (a container query): it is half the page on a laptop and the whole
             of it on a phone. With room, the name and the four tabs share a line. Without (under 30rem: every phone,

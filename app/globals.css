@@ -128,7 +128,7 @@ body:has([data-expanded="true"]) .back-to-top { display: none; }
   --chart-3: #6347d9;
   --chart-4: #4b5072;
   --chart-5: #2f7d6b;
-  --radius: 0.375rem;
+  --radius: 0.625rem;
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -169,6 +169,7 @@ body:has([data-expanded="true"]) .back-to-top { display: none; }
   isolation: isolate;
 }
 .spotlight::before {
+  display: none;
   content: "";
   position: absolute;
   inset: 0;
@@ -201,7 +202,7 @@ body:has([data-expanded="true"]) .back-to-top { display: none; }
 }
 @media (hover: hover) and (min-width: 64rem) {
   @keyframes blur-rise {
-    from { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(8px); }
   }
 }
 .reveal {
@@ -228,13 +229,11 @@ body:has([data-expanded="true"]) .back-to-top { display: none; }
   position: absolute;
   inset: -40% -60%;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 42%, color-mix(in oklab, var(--foreground) 9%, transparent) 50%, transparent 58%);
-  transform: translateX(-70%);
+  display: none;
 }
 @media (hover: hover) {
-  .group:hover .bento-art { transform: scale(1.08) rotate(-1.2deg) translateY(-2px); opacity: 1; will-change: transform; } /* a layer while it moves, not one per tile for ever */
+  .group:hover .bento-art { transform: translateY(-2px); opacity: 1; will-change: transform; } /* a layer while it moves, not one per tile for ever */
   .group:hover .bento-cover { background-position: 9px 9px; }
-  .group:hover .bento-cover::after { transform: translateX(70%); transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bento-art, .bento-cover, .bento-cover::after { transition: none !important; }
@@ -312,36 +311,36 @@ html:not(.dark) {
 
 .dark {
   /* Sampled from the profile banner: near-black ink navy, lavender-grey secondary text. */
-  --background: #070918;
+  --background: #0b0d14;
   --foreground: #e9eaf6;
-  --card: #0b0d20;
+  --card: #11131b;
   --card-foreground: #e9eaf6;
-  --popover: #0e1026;
+  --popover: #14161f;
   --popover-foreground: #e9eaf6;
   --primary: #79dafa;
-  --primary-foreground: #050714;
-  --secondary: #121430;
+  --primary-foreground: #0b0d14;
+  --secondary: #181a24;
   --secondary-foreground: #e9eaf6;
-  --muted: #0f1128;
-  --muted-foreground: #9b9bc4;
-  --accent: #171a3a;
+  --muted: #151720;
+  --muted-foreground: #a3a6b8;
+  --accent: #1c1f2b;
   --accent-foreground: #e9eaf6;
   --destructive: #ff6e96;
-  --border: #9b9bc42e;
-  --input: #9b9bc494;
+  --border: #a3a6b82e;
+  --input: #a3a6b894;
   --ring: #79dafa;
   --signal: #79dafa;
   --signal-2: #ff6e96;
   --signal-3: #b9a5ff;
-  --panel: #0a0c1e;
-  --rule: #9b9bc433;
-  --grid: #9b9bc41f;
+  --panel: #0f1118;
+  --rule: #a3a6b833;
+  --grid: #a3a6b81a;
   --glow-a: #79dafa14;
   --glow-b: #ff6e9617;
   --chart-1: #79dafa;
   --chart-2: #ff6e96;
   --chart-3: #b9a5ff;
-  --chart-4: #9b9bc4;
+  --chart-4: #a3a6b8;
   --chart-5: #6fd6b5;
 }
 
@@ -363,10 +362,7 @@ html:not(.dark) {
     @apply bg-background text-foreground;
     font-feature-settings: "kern", "liga", "calt";
     /* The banner's atmosphere: a cyan haze on the "see" side, a plum one on the "act" side. */
-    background-image:
-      radial-gradient(60rem 36rem at 8% -6rem, var(--glow-a), transparent 70%),
-      radial-gradient(64rem 40rem at 96% 4rem, var(--glow-b), transparent 70%);
-    background-repeat: no-repeat;
+    background-image: none;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -420,7 +416,7 @@ html:not(.dark) {
 
   /* The profile banner's See → Think → Act sweep: one continuous gradient, never three flat colours. */
   .triad-gradient {
-    background-image: linear-gradient(90deg, var(--signal), var(--signal-3) 55%, var(--signal-2));
+    background-color: var(--signal);
   }
   /*
    * Soft light behind the hero instrument. Two things keep it from reading as a cut-off shape:
@@ -428,6 +424,7 @@ html:not(.dark) {
    * falloff reaches zero with zero slope — a linear ramp that stops dead looks like an edge.
    */
   .hero-glow {
+    display: none;
     position: absolute;
     inset: -34% -30%;
     z-index: -1;
@@ -462,17 +459,11 @@ html:not(.dark) {
     background-size: 48px 48px;
     background-position: center top;
     mask-image: radial-gradient(ellipse 70% 85% at 50% 0%, #000 20%, transparent 100%);
-    opacity: 0.7;
+    opacity: 0.3;
   }
 
   .triad-text {
-    background-image: linear-gradient(160deg, var(--signal) 8%, var(--signal-3) 52%, var(--signal-2) 94%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .dark .triad-text {
-    filter: drop-shadow(0 0 1.75rem color-mix(in oklab, var(--signal-3) 35%, transparent));
+    color: var(--foreground);
   }
 
   .tabular {
@@ -481,6 +472,7 @@ html:not(.dark) {
 
   /* Light behind the latest-article card: the hero's glow again, flatter and in the gradient's other end. */
   .card-glow {
+    display: none;
     position: absolute;
     inset: -18% -6%;
     z-index: -1;
@@ -783,14 +775,12 @@ html.theme-fade *::after {
     from {
       opacity: 0;
       transform: translateY(28px) scale(0.985);
-      filter: blur(5px);
     }
   }
   @keyframes page-out {
     to {
       opacity: 0;
       transform: translateY(-14px) scale(0.985);
-      filter: blur(3px);
     }
   }
 }

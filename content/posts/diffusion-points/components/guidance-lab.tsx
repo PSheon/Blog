@@ -42,7 +42,7 @@ export function GuidanceLab() {
   return (
     <div className="grid gap-4 text-sm">
       <div className="relative">
-        <canvas ref={canvas} role="img" aria-label={t.guidanceStage} className="aspect-[4/3] w-full rounded-md border border-border bg-[#070918] sm:aspect-[2/1]" />
+        <canvas ref={canvas} role="img" aria-label={t.guidanceStage} className="aspect-[4/3] w-full rounded-md border border-border bg-[#0b0d14] sm:aspect-[2/1]" />
         <CloudNames names={[t.fruit[pair[0]], t.fruit[pair[1]]]} />
       </div>
       <label className="grid gap-2">

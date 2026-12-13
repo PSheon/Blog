@@ -42,7 +42,7 @@ export function TrainLab() {
   return (
     <div className="grid gap-4 text-sm">
       <div className="relative">
-        <canvas ref={canvas} role="img" aria-label={t.stage} className="aspect-[4/3] w-full rounded-md border border-border bg-[#070918] sm:aspect-[5/2]" data-testid="diffusion-stage" />
+        <canvas ref={canvas} role="img" aria-label={t.stage} className="aspect-[4/3] w-full rounded-md border border-border bg-[#0b0d14] sm:aspect-[5/2]" data-testid="diffusion-stage" />
         <CloudNames names={[t.fruit[pair[0]], t.blendName(t.fruit[pair[0]], t.fruit[pair[1]], blend), t.fruit[pair[1]]]} />
       </div>
       <p className="text-muted-foreground" aria-live="polite">{steps === 0 ? t.untrained : running ? t.learning : t.paused}</p>

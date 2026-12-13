@@ -85,7 +85,7 @@ export async function renderCard({ eyebrow, title, description, tags = [], fallb
           justifyContent: "space-between",
           padding: "60px 72px",
           color: "#e9eaf6",
-          backgroundColor: "#070918",
+          backgroundColor: "#0b0d14",
           backgroundImage:
             "radial-gradient(circle at 8% 0%, rgba(121,218,250,0.20), transparent 45%), radial-gradient(circle at 100% 10%, rgba(255,110,150,0.20), transparent 50%)",
           fontFamily: "Noto Sans TC",
@@ -118,13 +118,13 @@ export async function renderCard({ eyebrow, title, description, tags = [], fallb
             {shownTitle}
           </div>
           {shownDescription && (
-            <div style={{ marginTop: 26, fontSize: 28, lineHeight: 1.5, color: "#9b9bc4", maxWidth: 980 }}>
+            <div style={{ marginTop: 26, fontSize: 28, lineHeight: 1.5, color: "#a3a6b8", maxWidth: 980 }}>
               {clip(shownDescription, 132)}
             </div>
           )}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24, color: "#9b9bc4" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24, color: "#a3a6b8" }}>
           <div style={{ display: "flex" }}>
             {tags.slice(0, 4).map((tag) => (
               <div key={tag} style={{ marginRight: 20 }}>{`#${tag}`}</div>
