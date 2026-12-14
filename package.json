@@ -19,7 +19,7 @@
     "@dimforge/rapier3d-compat": "^0.21.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
-    "@mujoco/mujoco": "3.13.0",
+    "@mujoco/mujoco": "4.1.0",
     "@next/mdx": "^16.5.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
